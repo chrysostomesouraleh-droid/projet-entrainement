@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma liste de tâches</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="carte">
+    <h1>Ma liste de tâches</h1>
+
+    <form id="formulaire">
+      <input type="text" id="saisie" placeholder="Nouvelle tâche..."
+             aria-label="Nouvelle tâche" autocomplete="off" required>
+      <button type="submit">Ajouter</button>
+    </form>
+
+    <ul id="liste"></ul>
+
+    <p id="compteur">0 tâche à faire</p>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
