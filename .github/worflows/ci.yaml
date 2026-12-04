@@ -3,8 +3,7 @@ name: Vérification du projet
 
 # Quand lancer la vérification
 on:
-  push:
-    branches: [main]        # à chaque push sur main
+  push:                     # à chaque push, sur toutes les branches
   pull_request:
     branches: [main]        # à chaque Pull Request vers main
 
