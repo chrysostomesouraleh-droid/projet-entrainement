@@ -1,0 +1,31 @@
+# Nom affiché dans l'onglet Actions
+name: Vérification du projet
+
+# Quand lancer la vérification
+on:
+  push:
+    branches: [main]        # à chaque push sur main
+  pull_request:
+    branches: [main]        # à chaque Pull Request vers main
+
+# Le travail à faire
+jobs:
+  verifier:                 # nom du job
+    runs-on: ubuntu-latest  # machine Linux prêtée par GitHub
+    steps:                  # étapes exécutées dans l'ordre
+      - name: Récupérer le code
+        uses: actions/checkout@v7   # copie ton dépôt sur la machine
+
+      - name: Vérifier que les fichiers existent
+        run: |              # commandes à exécuter
+          test -f index.html
+          test -f css/style.css
+          test -f js/index.js
+
+      - name: Vérifier les liens dans le HTML
+        run: |              # cherche les deux chemins dans index.html
+          grep -q 'css/style.css' index.html
+          grep -q 'js/index.js' index.html
+
+      - name: Vérifier la syntaxe du JavaScript
+        run: node --check js/index.js   # analyse sans exécuter
